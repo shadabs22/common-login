@@ -1,0 +1,165 @@
+{
+  "$schema-note": "Source of truth for AuthWireframeKit styles. Keys are semantic and identical across styles. Platforms map casing only (see docs/naming-conventions.md).",
+  "version": "0.1.0",
+  "styles": {
+    "StyleOne": {
+      "id": "style-one",
+      "displayName": "Style One",
+      "description": "Classic crisp wireframe: light neutral canvas, 1px sharp borders, clean spacing.",
+      "color": {
+        "AuthScreenBackgroundColor": "#F7F7F7",
+        "AuthCardSurfaceColor": "#FFFFFF",
+        "AuthInputBackgroundColor": "#FFFFFF",
+        "AuthBorderColor": "#BDBDBD",
+        "AuthDividerColor": "#E0E0E0",
+        "AuthPrimaryTextColor": "#1F1F1F",
+        "AuthMutedTextColor": "#6B6B6B",
+        "AuthAccentColor": "#2B2B2B",
+        "AuthOnAccentColor": "#FFFFFF",
+        "AuthErrorColor": "#B3261E",
+        "AuthErrorSurfaceColor": "#FDECEA",
+        "AuthInfoSurfaceColor": "#EEF3F8",
+        "AuthPlaceholderFillColor": "#EBEBEB",
+        "AuthDrawerBackgroundColor": "#FFFFFF"
+      },
+      "shape": {
+        "AuthBorderThickness": 1,
+        "AuthStrongBorderThickness": 1,
+        "AuthButtonCornerRadius": 2,
+        "AuthCardCornerRadius": 2,
+        "AuthInputCornerRadius": 2,
+        "AuthItemCornerRadius": 2,
+        "AuthAvatarShape": "rectangle"
+      },
+      "spacing": {
+        "AuthPagePadding": {
+          "horizontal": 20,
+          "vertical": 16
+        },
+        "AuthCardPadding": 20,
+        "AuthInputPadding": {
+          "horizontal": 12,
+          "vertical": 0
+        },
+        "AuthStackSpacing": 12,
+        "AuthControlHeight": 46,
+        "AuthAvatarSize": 64,
+        "AuthItemImageHeight": 96
+      },
+      "typography": {
+        "AuthTitleFontSize": 24,
+        "AuthSubtitleFontSize": 15,
+        "AuthBodyFontSize": 15,
+        "AuthCaptionFontSize": 12,
+        "AuthTitleFontWeight": "regular",
+        "AuthButtonFontWeight": "regular"
+      }
+    },
+    "StyleTwo": {
+      "id": "style-two",
+      "displayName": "Style Two",
+      "description": "Soft card wireframe: warmer neutrals, rounded corners, airier padding.",
+      "color": {
+        "AuthScreenBackgroundColor": "#F4F1EC",
+        "AuthCardSurfaceColor": "#FFFDF9",
+        "AuthInputBackgroundColor": "#FAF7F2",
+        "AuthBorderColor": "#D9D2C7",
+        "AuthDividerColor": "#E8E2D8",
+        "AuthPrimaryTextColor": "#2F2A24",
+        "AuthMutedTextColor": "#81776B",
+        "AuthAccentColor": "#5B5248",
+        "AuthOnAccentColor": "#FFFDF9",
+        "AuthErrorColor": "#A8463A",
+        "AuthErrorSurfaceColor": "#F8E7E2",
+        "AuthInfoSurfaceColor": "#EEF0E8",
+        "AuthPlaceholderFillColor": "#ECE6DC",
+        "AuthDrawerBackgroundColor": "#FBF8F3"
+      },
+      "shape": {
+        "AuthBorderThickness": 1,
+        "AuthStrongBorderThickness": 1,
+        "AuthButtonCornerRadius": 22,
+        "AuthCardCornerRadius": 20,
+        "AuthInputCornerRadius": 14,
+        "AuthItemCornerRadius": 16,
+        "AuthAvatarShape": "ellipse"
+      },
+      "spacing": {
+        "AuthPagePadding": {
+          "horizontal": 24,
+          "vertical": 20
+        },
+        "AuthCardPadding": 28,
+        "AuthInputPadding": {
+          "horizontal": 16,
+          "vertical": 0
+        },
+        "AuthStackSpacing": 16,
+        "AuthControlHeight": 50,
+        "AuthAvatarSize": 72,
+        "AuthItemImageHeight": 104
+      },
+      "typography": {
+        "AuthTitleFontSize": 26,
+        "AuthSubtitleFontSize": 15,
+        "AuthBodyFontSize": 15,
+        "AuthCaptionFontSize": 12,
+        "AuthTitleFontWeight": "regular",
+        "AuthButtonFontWeight": "regular"
+      }
+    },
+    "StyleThree": {
+      "id": "style-three",
+      "displayName": "Style Three",
+      "description": "Compact high-contrast wireframe: tighter spacing, bold structural borders.",
+      "color": {
+        "AuthScreenBackgroundColor": "#FFFFFF",
+        "AuthCardSurfaceColor": "#FFFFFF",
+        "AuthInputBackgroundColor": "#FFFFFF",
+        "AuthBorderColor": "#000000",
+        "AuthDividerColor": "#000000",
+        "AuthPrimaryTextColor": "#000000",
+        "AuthMutedTextColor": "#3D3D3D",
+        "AuthAccentColor": "#000000",
+        "AuthOnAccentColor": "#FFFFFF",
+        "AuthErrorColor": "#C00000",
+        "AuthErrorSurfaceColor": "#FFE5E5",
+        "AuthInfoSurfaceColor": "#F0F0F0",
+        "AuthPlaceholderFillColor": "#DADADA",
+        "AuthDrawerBackgroundColor": "#FFFFFF"
+      },
+      "shape": {
+        "AuthBorderThickness": 2,
+        "AuthStrongBorderThickness": 3,
+        "AuthButtonCornerRadius": 0,
+        "AuthCardCornerRadius": 0,
+        "AuthInputCornerRadius": 0,
+        "AuthItemCornerRadius": 0,
+        "AuthAvatarShape": "rectangle"
+      },
+      "spacing": {
+        "AuthPagePadding": {
+          "horizontal": 12,
+          "vertical": 10
+        },
+        "AuthCardPadding": 14,
+        "AuthInputPadding": {
+          "horizontal": 10,
+          "vertical": 0
+        },
+        "AuthStackSpacing": 8,
+        "AuthControlHeight": 42,
+        "AuthAvatarSize": 52,
+        "AuthItemImageHeight": 80
+      },
+      "typography": {
+        "AuthTitleFontSize": 21,
+        "AuthSubtitleFontSize": 14,
+        "AuthBodyFontSize": 14,
+        "AuthCaptionFontSize": 11,
+        "AuthTitleFontWeight": "bold",
+        "AuthButtonFontWeight": "bold"
+      }
+    }
+  }
+}

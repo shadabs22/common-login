@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Placeholder settings page. Replace it, or add your own pages with AuthKitOptions.AddDrawerPage<T>(). -->
+<views:AuthPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:views="clr-namespace:AuthWireframeKit.Maui.Views"
+                    xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+                    xmlns:controls="clr-namespace:AuthWireframeKit.Maui.Controls"
+                    x:Class="AuthWireframeKit.Maui.Views.SettingsPage"
+                    x:DataType="vm:SettingsViewModel"
+                    Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="{DynamicResource AuthPagePadding}" Spacing="{DynamicResource AuthStackSpacing}">
+            <Label Text="Appearance" Style="{DynamicResource AuthFieldLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" IsVisible="{Binding ShowStyleSelector}" />
+            <controls:StyleSelectorBar />
+            <Label Text="{Binding StylePersistenceNote}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" IsVisible="{Binding ShowStyleSelector}" />
+
+            <Label Text="Account" Style="{DynamicResource AuthFieldLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" Margin="0,8,0,0" />
+            <Border Style="{DynamicResource AuthCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Padding="{DynamicResource AuthCardPadding}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding UserName}" Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" FontAttributes="Bold" />
+                    <Label Text="{Binding Email}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                    <Label Text="{Binding SessionKind}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{DynamicResource AuthInfoBannerStyle}" BackgroundColor="{DynamicResource AuthInfoSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Margin="0,8,0,0">
+                <Label Text="Placeholder page. Add real settings here." Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</views:AuthPageBase>

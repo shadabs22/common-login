@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Signed-in root: left drawer (flyout) + detail area. Replaces the login flow as Window.Page. -->
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+            xmlns:models="clr-namespace:AuthWireframeKit.Maui.Models"
+            x:Class="AuthWireframeKit.Maui.Views.DashboardShell"
+            x:DataType="vm:DashboardViewModel"
+            FlyoutLayoutBehavior="Popover">
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menu"
+                     SafeAreaEdges="Container"
+                     BackgroundColor="{DynamicResource AuthDrawerBackgroundColor}">
+            <Grid RowDefinitions="Auto,Auto,*">
+                <!-- Header: username + temporary session badge -->
+                <Grid Grid.Row="0" Padding="{DynamicResource AuthPagePadding}" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Style="{DynamicResource AuthAvatarStyle}"
+                            BackgroundColor="{DynamicResource AuthPlaceholderFillColor}"
+                            Stroke="{DynamicResource AuthBorderColor}"
+                            WidthRequest="48" HeightRequest="48"
+                            VerticalOptions="Center">
+                        <Grid>
+                            <Label Text="{Binding AvatarPlaceholder}" IsVisible="{Binding ShowAvatarInitials}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                   FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Image Source="{Binding AvatarImage}" Aspect="AspectFill" IsVisible="{Binding HasAvatar}" />
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding UserName}" Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                               FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                        <Label Text="{Binding Email}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}"
+                               LineBreakMode="TailTruncation" />
+                        <Border Style="{DynamicResource AuthBadgeStyle}" BackgroundColor="{DynamicResource AuthInfoSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}">
+                            <Label Text="{Binding SessionBadgeText}" FontSize="10" FontAttributes="Bold" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <BoxView Grid.Row="1" Style="{DynamicResource AuthDividerStyle}" Color="{DynamicResource AuthDividerColor}" />
+
+                <!-- Extensible menu: AuthKitOptions.AddDrawerPage<T>() adds entries here. -->
+                <CollectionView Grid.Row="2" ItemsSource="{Binding MenuItems}" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:DrawerMenuItem">
+                            <Grid Padding="20,0" MinimumHeightRequest="52" ColumnDefinitions="32,*">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectMenuItemCommand, Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, x:DataType=vm:DashboardViewModel}"
+                                                          CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="{Binding Glyph}" FontSize="18" TextColor="{DynamicResource AuthPrimaryTextColor}" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{Binding Title}" Style="{DynamicResource AuthBodyLabelStyle}"
+                                       TextColor="{DynamicResource AuthPrimaryTextColor}" VerticalTextAlignment="Center" />
+                                <BoxView Grid.ColumnSpan="2" VerticalOptions="End" HeightRequest="1" Color="{DynamicResource AuthDividerColor}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+</FlyoutPage>

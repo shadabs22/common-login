@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Compact style dropdown shown at the top of Login, Register and Settings. Hidden when AuthKitOptions.ShowStyleSelector is false. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+             xmlns:controls="clr-namespace:AuthWireframeKit.Maui.Controls"
+             xmlns:models="clr-namespace:AuthWireframeKit.Maui.Models"
+             x:Class="AuthWireframeKit.Maui.Controls.StyleSelectorBar"
+             x:DataType="vm:StyleAwareViewModel"
+             IsVisible="{Binding ShowStyleSelector}">
+    <Border Style="{DynamicResource AuthToolbarStyle}"
+            BackgroundColor="{DynamicResource AuthCardSurfaceColor}"
+            Stroke="{DynamicResource AuthBorderColor}"
+            StrokeThickness="{DynamicResource AuthBorderThickness}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <Label Grid.Column="0"
+                   Text="STYLE"
+                   Style="{DynamicResource AuthCaptionLabelStyle}"
+                   TextColor="{DynamicResource AuthMutedTextColor}"
+                   FontAttributes="Bold"
+                   VerticalTextAlignment="Center" />
+            <controls:BorderlessPicker Grid.Column="1"
+                                       Title="Choose a wireframe style"
+                                       Style="{DynamicResource AuthStylePickerStyle}"
+                                       TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                       ItemsSource="{Binding AvailableStyles}"
+                                       ItemDisplayBinding="{Binding DisplayName, x:DataType=models:StyleOption}"
+                                       SelectedItem="{Binding SelectedStyle}"
+                                       SemanticProperties.Description="Wireframe style" />
+            <Label Grid.Column="2"
+                   Text="▾"
+                   TextColor="{DynamicResource AuthMutedTextColor}"
+                   VerticalTextAlignment="Center"
+                   InputTransparent="True" />
+        </Grid>
+    </Border>
+</ContentView>

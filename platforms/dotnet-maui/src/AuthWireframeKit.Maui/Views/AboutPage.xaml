@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Placeholder about page. -->
+<views:AuthPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:views="clr-namespace:AuthWireframeKit.Maui.Views"
+                    xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+                    x:Class="AuthWireframeKit.Maui.Views.AboutPage"
+                    x:DataType="vm:AboutViewModel"
+                    Title="About">
+    <ScrollView>
+        <VerticalStackLayout Padding="{DynamicResource AuthPagePadding}" Spacing="{DynamicResource AuthStackSpacing}">
+            <Border Style="{DynamicResource AuthCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Padding="{DynamicResource AuthCardPadding}">
+                <VerticalStackLayout Spacing="8">
+                    <Border Style="{DynamicResource AuthImagePlaceholderStyle}" BackgroundColor="{DynamicResource AuthPlaceholderFillColor}" Stroke="{DynamicResource AuthBorderColor}"
+                            HeightRequest="120">
+                        <Label Text="LOGO" TextColor="{DynamicResource AuthMutedTextColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="{Binding AppTitle}" Style="{DynamicResource AuthTitleLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" FontSize="{DynamicResource AuthTitleFontSize}" />
+                    <Label Text="{Binding VersionText}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                    <Label Text="{Binding KitVersionText}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                    <BoxView Style="{DynamicResource AuthDividerStyle}" Color="{DynamicResource AuthDividerColor}" Margin="0,4" />
+                    <Label Text="Placeholder page. Describe your app, link your privacy policy and terms, and list open-source licenses here."
+                           Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</views:AuthPageBase>

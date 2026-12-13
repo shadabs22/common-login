@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neutral wireframe colors for the native Android chrome (status bar area, splash, dialogs). -->
+<resources>
+    <color name="colorPrimary">#FFFFFF</color>
+    <color name="colorPrimaryDark">#F7F7F7</color>
+    <color name="colorAccent">#2B2B2B</color>
+</resources>
