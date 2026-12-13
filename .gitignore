@@ -1,0 +1,28 @@
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
+*.suo
+
+# --- .NET ---
+bin/
+obj/
+*.binlog
+
+# --- Node (web-*) ---
+node_modules/
+dist/
+.angular/
+coverage/
+
+# --- JVM (spring-*, kotlin-*) ---
+.gradle/
+build/
+target/
+*.class
+local.properties
+
+# --- Python helpers ---
+__pycache__/

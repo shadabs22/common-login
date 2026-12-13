@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Layout rule: no CollectionView inside a vertical ScrollView.
+  Portrait: one column, rows 0 TopSection (greeting + header with view switch and top pagination) · 1 items (virtualized, takes the rest) · 2 bottom pagination.
+  Landscape/short screens: DashboardPage.xaml.cs moves TopSection to a left column and the top pager into WideTopPagerBar
+  on the right, so the items keep usable height.
+-->
+<views:AuthPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:views="clr-namespace:AuthWireframeKit.Maui.Views"
+                    xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+                    xmlns:models="clr-namespace:AuthWireframeKit.Maui.Models"
+                    xmlns:controls="clr-namespace:AuthWireframeKit.Maui.Controls"
+                    x:Class="AuthWireframeKit.Maui.Views.DashboardPage"
+                    x:DataType="vm:DashboardViewModel"
+                    Title="Dashboard">
+
+    <views:AuthPageBase.Resources>
+        <DataTemplate x:Key="GridItemTemplate" x:DataType="models:DashboardItem">
+            <Border Style="{DynamicResource AuthItemCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}">
+                <VerticalStackLayout Spacing="6">
+                    <Border Style="{DynamicResource AuthImagePlaceholderStyle}" BackgroundColor="{DynamicResource AuthPlaceholderFillColor}"
+                            Stroke="{DynamicResource AuthBorderColor}" HeightRequest="{DynamicResource AuthItemImageHeight}">
+                        <Label Text="{Binding PlaceholderText}" FontSize="11" TextColor="{DynamicResource AuthMutedTextColor}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="{Binding Title}" Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                           FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                    <Label Text="{Binding Subtitle}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}"
+                           MaxLines="2" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ListItemTemplate" x:DataType="models:DashboardItem">
+            <Border Style="{DynamicResource AuthItemCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Style="{DynamicResource AuthImagePlaceholderStyle}" BackgroundColor="{DynamicResource AuthPlaceholderFillColor}"
+                            Stroke="{DynamicResource AuthBorderColor}" WidthRequest="64" HeightRequest="64">
+                        <Label Text="{Binding PlaceholderText}" FontSize="10" TextColor="{DynamicResource AuthMutedTextColor}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding Title}" Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                               FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                        <Label Text="{Binding Subtitle}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+    </views:AuthPageBase.Resources>
+
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*,Auto" ColumnDefinitions="*" Padding="{DynamicResource AuthPagePadding}"
+          RowSpacing="{DynamicResource AuthStackSpacing}" ColumnSpacing="{DynamicResource AuthStackSpacing}">
+
+        <VerticalStackLayout x:Name="TopSection" Grid.Row="0" Spacing="{DynamicResource AuthStackSpacing}">
+            <!-- Section 1: profile greeting -->
+            <Border x:Name="GreetingCard" Style="{DynamicResource AuthCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}"
+                    Stroke="{DynamicResource AuthBorderColor}" Padding="{DynamicResource AuthCardPadding}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Style="{DynamicResource AuthAvatarStyle}" BackgroundColor="{DynamicResource AuthPlaceholderFillColor}"
+                            Stroke="{DynamicResource AuthBorderColor}" VerticalOptions="Center"
+                            SemanticProperties.Description="Profile picture">
+                        <Grid>
+                            <Label Text="{Binding AvatarPlaceholder}" IsVisible="{Binding ShowAvatarInitials}" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Image Source="{Binding AvatarImage}" Aspect="AspectFill" IsVisible="{Binding HasAvatar}" />
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="{Binding GreetingText}" Style="{DynamicResource AuthTitleLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                               FontSize="{DynamicResource AuthTitleFontSize}" LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding SessionStatusText}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                        <Border Style="{DynamicResource AuthBadgeStyle}" BackgroundColor="{DynamicResource AuthInfoSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}">
+                            <Label Text="{Binding SessionBadgeText}" FontSize="10" FontAttributes="Bold" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Section 2 header: grid/list switch + top pagination -->
+            <Border x:Name="HeaderBar" Style="{DynamicResource AuthToolbarStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Padding="10,8">
+                <Grid x:Name="HeaderGrid" RowDefinitions="Auto,Auto" ColumnDefinitions="*" RowSpacing="8" ColumnSpacing="12">
+                    <Grid x:Name="ViewModeBar" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                        <Label Text="Items" Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}"
+                               FontAttributes="Bold" VerticalTextAlignment="Center" />
+                        <Button Grid.Column="1" Text="▦ Grid" Style="{DynamicResource AuthSecondaryButtonStyle}"
+                                BorderColor="{DynamicResource AuthBorderColor}" CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                                MinimumHeightRequest="34" HeightRequest="34" FontSize="12" Padding="10,0"
+                                Command="{Binding SetViewModeCommand}" SemanticProperties.Description="Show items as a grid">
+                            <Button.CommandParameter><x:Boolean>True</x:Boolean></Button.CommandParameter>
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsGridView}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource AuthAccentColor}" />
+                                    <Setter Property="TextColor" Value="{DynamicResource AuthOnAccentColor}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Grid.Column="2" Text="☰ List" Style="{DynamicResource AuthSecondaryButtonStyle}"
+                                BorderColor="{DynamicResource AuthBorderColor}" CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                                MinimumHeightRequest="34" HeightRequest="34" FontSize="12" Padding="10,0"
+                                Command="{Binding SetViewModeCommand}" SemanticProperties.Description="Show items as a list">
+                            <Button.CommandParameter><x:Boolean>False</x:Boolean></Button.CommandParameter>
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsListView}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource AuthAccentColor}" />
+                                    <Setter Property="TextColor" Value="{DynamicResource AuthOnAccentColor}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                    <controls:PaginationBar x:Name="TopPager" Grid.Row="1" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Landscape only: holds TopPager next to the items (moved here by DashboardPage.xaml.cs). -->
+        <Border x:Name="WideTopPagerBar" IsVisible="False" Style="{DynamicResource AuthToolbarStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Padding="10,8" />
+
+        <!--
+          Section 2 items. Two CollectionViews share PagedItems; switching only toggles visibility,
+          which is more reliable on iOS/Android than swapping ItemsLayout at runtime, and keeps the current page.
+        -->
+        <Grid x:Name="ItemsArea" Grid.Row="1">
+            <CollectionView x:Name="GridItemsView"
+                            IsVisible="{Binding IsGridView}"
+                            ItemsSource="{Binding PagedItems}"
+                            ItemTemplate="{StaticResource GridItemTemplate}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout x:Name="GridLayout" Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.EmptyView>
+                    <Label Text="No items to show." Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}"
+                           HorizontalTextAlignment="Center" Margin="0,24" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <CollectionView x:Name="ListItemsView"
+                            IsVisible="{Binding IsListView}"
+                            ItemsSource="{Binding PagedItems}"
+                            ItemTemplate="{StaticResource ListItemTemplate}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.EmptyView>
+                    <Label Text="No items to show." Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}"
+                           HorizontalTextAlignment="Center" Margin="0,24" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Style="{DynamicResource AuthActivityIndicatorStyle}" Color="{DynamicResource AuthAccentColor}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Bottom pagination: same view model state and commands as the top bar. -->
+        <Border x:Name="BottomBar" Grid.Row="2" Style="{DynamicResource AuthToolbarStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}" Padding="10,8">
+            <controls:PaginationBar />
+        </Border>
+    </Grid>
+</views:AuthPageBase>

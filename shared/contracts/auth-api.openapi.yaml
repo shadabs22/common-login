@@ -1,0 +1,112 @@
+openapi: 3.0.3
+info:
+  title: AuthWireframeKit Auth API
+  version: 0.1.0
+  description: >
+    The REST contract that every AuthWireframeKit platform's RestAuthService calls and every
+    reference backend (backends/*) implements. Paths are relative to the configured base address.
+    Error bodies may be RFC 7807 problem details or { "message": "..." }; clients show `message`,
+    then `detail`, then `title`, then a status-based fallback.
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Signed in, content: { application/json: { schema: { $ref: '#/components/schemas/SessionResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+  /auth/register:
+    post:
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '200': { description: Account created and signed in, content: { application/json: { schema: { $ref: '#/components/schemas/SessionResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+  /auth/forgot-password:
+    post:
+      operationId: forgotPassword
+      description: Always returns 200 for a well-formed email, whether or not an account exists.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ForgotPasswordRequest' }
+      responses:
+        '200': { description: Accepted, content: { application/json: { schema: { $ref: '#/components/schemas/MessageResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    post:
+      operationId: logout
+      security: [ { bearer: [] } ]
+      responses:
+        '204': { description: Signed out }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+  schemas:
+    LoginRequest:
+      type: object
+      required: [userNameOrEmail, password]
+      properties:
+        userNameOrEmail: { type: string }
+        password: { type: string, format: password }
+    RegisterRequest:
+      type: object
+      required: [userName, email, password]
+      properties:
+        userName: { type: string }
+        email: { type: string, format: email }
+        password: { type: string, format: password, minLength: 6 }
+        profileImage: { $ref: '#/components/schemas/ProfileImage' }
+    ProfileImage:
+      type: object
+      description: >
+        Optional profile photo, sent inline. Clients resize it (longest side 512 px by default) before sending.
+        The server stores it and returns its address as SessionResponse.avatarUrl.
+      required: [fileName, contentType, data]
+      properties:
+        fileName: { type: string }
+        contentType: { type: string, enum: [image/jpeg, image/png, image/webp] }
+        data: { type: string, format: byte, description: 'Base64 image bytes, at most 2 MB before encoding.' }
+    ForgotPasswordRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+    SessionResponse:
+      type: object
+      required: [email]
+      properties:
+        userName: { type: string }
+        email: { type: string, format: email }
+        avatarUrl: { type: string, format: uri, nullable: true }
+        accessToken: { type: string }
+        refreshToken: { type: string, nullable: true }
+        expiresAt: { type: string, format: date-time, nullable: true }
+    MessageResponse:
+      type: object
+      properties:
+        message: { type: string }
+    ErrorResponse:
+      type: object
+      properties:
+        message: { type: string }
+        title: { type: string }
+        detail: { type: string }

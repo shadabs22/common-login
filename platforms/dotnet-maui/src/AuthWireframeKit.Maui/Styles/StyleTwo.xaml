@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  StyleTwo: Soft card wireframe: warmer neutrals, rounded corners, airier padding.
+  RULE: StyleOne, StyleTwo and StyleThree define exactly the same x:Key names (checked by tools/Test-StyleKeys.ps1).
+  GENERATED from shared/design-tokens/auth-wireframe-tokens.json by tools/generate_styles.py. Edit the JSON, then regenerate.
+  To add a fourth style: add it to the JSON, regenerate, then add it to AuthStylePreset and WireframeStyleManager.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:controls="clr-namespace:AuthWireframeKit.Maui.Controls"
+                    x:Class="AuthWireframeKit.Maui.Styles.StyleTwo">
+
+    <!-- ===== Color tokens ===== -->
+    <Color x:Key="AuthScreenBackgroundColor">#F4F1EC</Color>
+    <Color x:Key="AuthCardSurfaceColor">#FFFDF9</Color>
+    <Color x:Key="AuthInputBackgroundColor">#FAF7F2</Color>
+    <Color x:Key="AuthBorderColor">#D9D2C7</Color>
+    <Color x:Key="AuthDividerColor">#E8E2D8</Color>
+    <Color x:Key="AuthPrimaryTextColor">#2F2A24</Color>
+    <Color x:Key="AuthMutedTextColor">#81776B</Color>
+    <Color x:Key="AuthAccentColor">#5B5248</Color>
+    <Color x:Key="AuthOnAccentColor">#FFFDF9</Color>
+    <Color x:Key="AuthErrorColor">#A8463A</Color>
+    <Color x:Key="AuthErrorSurfaceColor">#F8E7E2</Color>
+    <Color x:Key="AuthInfoSurfaceColor">#EEF0E8</Color>
+    <Color x:Key="AuthPlaceholderFillColor">#ECE6DC</Color>
+    <Color x:Key="AuthDrawerBackgroundColor">#FBF8F3</Color>
+
+    <!-- ===== Shape and spacing tokens ===== -->
+    <x:Double x:Key="AuthBorderThickness">1</x:Double>
+    <x:Double x:Key="AuthStrongBorderThickness">1</x:Double>
+    <x:Int32 x:Key="AuthButtonCornerRadius">22</x:Int32>
+    <!-- Card/input/item radii are applied through StrokeShape in the styles below; kept as tokens for parity with other platforms. -->
+    <x:Double x:Key="AuthCardCornerRadius">20</x:Double>
+    <x:Double x:Key="AuthInputCornerRadius">14</x:Double>
+    <x:Double x:Key="AuthItemCornerRadius">16</x:Double>
+    <Thickness x:Key="AuthPagePadding">24,20</Thickness>
+    <Thickness x:Key="AuthCardPadding">28</Thickness>
+    <Thickness x:Key="AuthInputPadding">16,0</Thickness>
+    <x:Double x:Key="AuthStackSpacing">16</x:Double>
+    <x:Double x:Key="AuthControlHeight">50</x:Double>
+    <x:Double x:Key="AuthAvatarSize">72</x:Double>
+    <x:Double x:Key="AuthItemImageHeight">104</x:Double>
+
+    <!-- ===== Typography tokens ===== -->
+    <x:Double x:Key="AuthTitleFontSize">26</x:Double>
+    <x:Double x:Key="AuthSubtitleFontSize">15</x:Double>
+    <x:Double x:Key="AuthBodyFontSize">15</x:Double>
+    <x:Double x:Key="AuthCaptionFontSize">12</x:Double>
+
+    <!-- ===== Styles (pages also bind the key tokens directly with DynamicResource) ===== -->
+    <Style x:Key="AuthPageContainerStyle" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthScreenBackgroundColor}" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style x:Key="AuthCardStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthCardSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Padding" Value="{StaticResource AuthCardPadding}" />
+    </Style>
+
+    <Style x:Key="AuthToolbarStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthCardSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="8,4" />
+    </Style>
+
+    <Style x:Key="AuthInputContainerStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthInputBackgroundColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="{StaticResource AuthInputPadding}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AuthControlHeight}" />
+    </Style>
+
+    <Style x:Key="AuthTitleLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthTitleFontSize}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="AuthSubtitleLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthMutedTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthSubtitleFontSize}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="AuthBodyLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthBodyFontSize}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="AuthCaptionLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthMutedTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthCaptionFontSize}" />
+    </Style>
+
+    <Style x:Key="AuthFieldLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthCaptionFontSize}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Margin" Value="0,0,0,-4" />
+    </Style>
+
+    <Style x:Key="AuthEntryStyle" TargetType="controls:BorderlessEntry">
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource AuthMutedTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthBodyFontSize}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AuthControlHeight}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthStylePickerStyle" TargetType="controls:BorderlessPicker">
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="TitleColor" Value="{StaticResource AuthMutedTextColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthCaptionFontSize}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="36" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AuthPrimaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthAccentColor}" />
+        <Setter Property="TextColor" Value="{StaticResource AuthOnAccentColor}" />
+        <Setter Property="BorderColor" Value="{StaticResource AuthAccentColor}" />
+        <Setter Property="BorderWidth" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuthButtonCornerRadius}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthBodyFontSize}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AuthControlHeight}" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AuthSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthCardSurfaceColor}" />
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="BorderColor" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="BorderWidth" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource AuthButtonCornerRadius}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthBodyFontSize}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AuthControlHeight}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.35" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AuthLinkButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource AuthPrimaryTextColor}" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="FontSize" Value="{StaticResource AuthCaptionFontSize}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+
+    <Style x:Key="AuthErrorLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource AuthErrorColor}" />
+        <Setter Property="FontSize" Value="{StaticResource AuthCaptionFontSize}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="AuthErrorBannerStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthErrorSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthErrorColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="12,10" />
+    </Style>
+
+    <Style x:Key="AuthInfoBannerStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthInfoSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="12,10" />
+    </Style>
+
+    <Style x:Key="AuthDividerStyle" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource AuthDividerColor}" />
+        <Setter Property="HeightRequest" Value="{StaticResource AuthStrongBorderThickness}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+    <Style x:Key="AuthAvatarStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthPlaceholderFillColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthStrongBorderThickness}" />
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="WidthRequest" Value="{StaticResource AuthAvatarSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource AuthAvatarSize}" />
+    </Style>
+
+    <Style x:Key="AuthImagePlaceholderStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthPlaceholderFillColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+    </Style>
+
+    <Style x:Key="AuthItemCardStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthCardSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="10" />
+    </Style>
+
+    <Style x:Key="AuthBadgeStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AuthInfoSurfaceColor}" />
+        <Setter Property="Stroke" Value="{StaticResource AuthBorderColor}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AuthBorderThickness}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="AuthActivityIndicatorStyle" TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{StaticResource AuthAccentColor}" />
+        <Setter Property="HeightRequest" Value="24" />
+        <Setter Property="WidthRequest" Value="24" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Example of a host-app page added to the drawer with options.AddDrawerPage<ReportsPage>("Reports"). -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AuthWireframeKit.Maui.Sample.Pages.ReportsPage"
+             Title="Reports"
+             BackgroundColor="{DynamicResource AuthScreenBackgroundColor}">
+    <VerticalStackLayout Padding="{DynamicResource AuthPagePadding}" Spacing="{DynamicResource AuthStackSpacing}">
+        <Label Text="Reports" Style="{DynamicResource AuthTitleLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+        <Border Style="{DynamicResource AuthCardStyle}" BackgroundColor="{DynamicResource AuthCardSurfaceColor}" Stroke="{DynamicResource AuthBorderColor}">
+            <Label Text="This page lives in the sample app, not the kit. It still follows the active wireframe style because it uses the kit's DynamicResource keys."
+                   Style="{DynamicResource AuthBodyLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

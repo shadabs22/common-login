@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AuthPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:views="clr-namespace:AuthWireframeKit.Maui.Views"
+                    xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+                    xmlns:controls="clr-namespace:AuthWireframeKit.Maui.Controls"
+                    x:Class="AuthWireframeKit.Maui.Views.LoginPage"
+                    x:DataType="vm:LoginViewModel"
+                    Title="Sign in"
+                    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Top style dropdown: pinned above the scrolling form so it never crowds the fields. -->
+        <controls:StyleSelectorBar Grid.Row="0" Padding="{DynamicResource AuthPagePadding}" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{DynamicResource AuthPagePadding}" Spacing="{DynamicResource AuthStackSpacing}">
+                <Border Style="{DynamicResource AuthCardStyle}"
+                        BackgroundColor="{DynamicResource AuthCardSurfaceColor}"
+                        Stroke="{DynamicResource AuthBorderColor}"
+                        StrokeThickness="{DynamicResource AuthBorderThickness}"
+                        Padding="{DynamicResource AuthCardPadding}"
+                        MaximumWidthRequest="480">
+                    <VerticalStackLayout Spacing="{DynamicResource AuthStackSpacing}">
+                        <Label Text="{Binding AppTitle}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                        <Label Text="Sign in" Style="{DynamicResource AuthTitleLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" FontSize="{DynamicResource AuthTitleFontSize}" SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="Welcome back. Enter your details to continue." Style="{DynamicResource AuthSubtitleLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+
+                        <Label Text="Email or username" Style="{DynamicResource AuthFieldLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+                        <Border Style="{DynamicResource AuthInputContainerStyle}" Stroke="{DynamicResource AuthBorderColor}" BackgroundColor="{DynamicResource AuthInputBackgroundColor}">
+                            <controls:BorderlessEntry x:Name="IdentifierEntry"
+                                                      Style="{DynamicResource AuthEntryStyle}"
+                                                      TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                                      Text="{Binding UserNameOrEmail}"
+                                                      Placeholder="name@example.com"
+                                                      Keyboard="Email"
+                                                      IsSpellCheckEnabled="False"
+                                                      IsTextPredictionEnabled="False"
+                                                      ReturnType="Next"
+                                                      SemanticProperties.Description="Email or username" />
+                        </Border>
+
+                        <Label Text="Password" Style="{DynamicResource AuthFieldLabelStyle}" TextColor="{DynamicResource AuthPrimaryTextColor}" />
+                        <Border Style="{DynamicResource AuthInputContainerStyle}" Stroke="{DynamicResource AuthBorderColor}" BackgroundColor="{DynamicResource AuthInputBackgroundColor}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <controls:BorderlessEntry x:Name="PasswordEntry"
+                                                          Style="{DynamicResource AuthEntryStyle}"
+                                                          TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                                          Text="{Binding Password}"
+                                                          Placeholder="Password"
+                                                          IsPassword="{Binding IsPasswordHidden}"
+                                                          ReturnType="Go"
+                                                          ReturnCommand="{Binding SignInCommand}"
+                                                          SemanticProperties.Description="Password" />
+                                <Button Grid.Column="1"
+                                        Text="{Binding PasswordToggleText}"
+                                        Style="{DynamicResource AuthLinkButtonStyle}"
+                                        TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                        Command="{Binding TogglePasswordVisibilityCommand}"
+                                        SemanticProperties.Description="Show or hide password" />
+                            </Grid>
+                        </Border>
+
+                        <Button Text="Forgot password?"
+                                HorizontalOptions="End"
+                                Style="{DynamicResource AuthLinkButtonStyle}"
+                                TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                Command="{Binding GoToForgotPasswordCommand}" />
+
+                        <Border IsVisible="{Binding HasError}"
+                                Style="{DynamicResource AuthErrorBannerStyle}"
+                                Stroke="{DynamicResource AuthErrorColor}"
+                                BackgroundColor="{DynamicResource AuthErrorSurfaceColor}">
+                            <Label Text="{Binding ErrorMessage}" Style="{DynamicResource AuthErrorLabelStyle}" TextColor="{DynamicResource AuthErrorColor}" />
+                        </Border>
+
+                        <Grid>
+                            <Button Text="Sign In"
+                                    Style="{DynamicResource AuthPrimaryButtonStyle}"
+                                    BackgroundColor="{DynamicResource AuthAccentColor}"
+                                    TextColor="{DynamicResource AuthOnAccentColor}"
+                                    CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                                    Command="{Binding SignInCommand}" />
+                            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                               IsVisible="{Binding IsBusy}"
+                                               Color="{DynamicResource AuthOnAccentColor}"
+                                               HeightRequest="22" WidthRequest="22"
+                                               HorizontalOptions="End" VerticalOptions="Center"
+                                               Margin="0,0,14,0"
+                                               InputTransparent="True" />
+                        </Grid>
+
+                        <Border IsVisible="{Binding ShowDemoHelpers}"
+                                Style="{DynamicResource AuthInfoBannerStyle}"
+                                BackgroundColor="{DynamicResource AuthInfoSurfaceColor}"
+                                Stroke="{DynamicResource AuthBorderColor}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding DemoHint}" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" />
+                                <Button Text="Fill Demo User"
+                                        Style="{DynamicResource AuthSecondaryButtonStyle}"
+                                        BorderColor="{DynamicResource AuthBorderColor}"
+                                        CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                                        Command="{Binding FillDemoUserCommand}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <BoxView Style="{DynamicResource AuthDividerStyle}" Color="{DynamicResource AuthDividerColor}" />
+
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                            <Label Text="No account yet?" Style="{DynamicResource AuthCaptionLabelStyle}" TextColor="{DynamicResource AuthMutedTextColor}" VerticalTextAlignment="Center" />
+                            <Button Text="Create one"
+                                    Style="{DynamicResource AuthLinkButtonStyle}"
+                                    TextColor="{DynamicResource AuthPrimaryTextColor}"
+                                    Command="{Binding GoToRegisterCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</views:AuthPageBase>

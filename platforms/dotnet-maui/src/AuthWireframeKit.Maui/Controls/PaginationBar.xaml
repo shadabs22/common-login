@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- « First · ‹ Prev · Page X of Y · Next › · Last ». Inherits the DashboardViewModel, so the top and bottom bars share one state. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuthWireframeKit.Maui.ViewModels"
+             x:Class="AuthWireframeKit.Maui.Controls.PaginationBar"
+             x:DataType="vm:DashboardViewModel">
+    <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="6">
+        <!-- First/Last are glyph-only and narrow, so the bar still fits a 360dp phone. -->
+        <Button Grid.Column="0"
+                Text="«"
+                Style="{DynamicResource AuthSecondaryButtonStyle}"
+                BorderColor="{DynamicResource AuthBorderColor}"
+                CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                MinimumHeightRequest="36" HeightRequest="36" FontSize="15"
+                WidthRequest="40" MinimumWidthRequest="40" Padding="0"
+                Command="{Binding FirstPageCommand}"
+                SemanticProperties.Description="First page"
+                ToolTipProperties.Text="First page" />
+        <Button Grid.Column="1"
+                Text="‹ Prev"
+                Style="{DynamicResource AuthSecondaryButtonStyle}"
+                BorderColor="{DynamicResource AuthBorderColor}"
+                CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                MinimumHeightRequest="36" HeightRequest="36" FontSize="13"
+                Command="{Binding PreviousPageCommand}"
+                SemanticProperties.Description="Previous page" />
+        <Label Grid.Column="2"
+               Text="{Binding PageLabel}"
+               Style="{DynamicResource AuthCaptionLabelStyle}"
+               TextColor="{DynamicResource AuthPrimaryTextColor}"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center"
+               LineBreakMode="NoWrap" />
+        <Button Grid.Column="3"
+                Text="Next ›"
+                Style="{DynamicResource AuthSecondaryButtonStyle}"
+                BorderColor="{DynamicResource AuthBorderColor}"
+                CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                MinimumHeightRequest="36" HeightRequest="36" FontSize="13"
+                Command="{Binding NextPageCommand}"
+                SemanticProperties.Description="Next page" />
+        <Button Grid.Column="4"
+                Text="»"
+                Style="{DynamicResource AuthSecondaryButtonStyle}"
+                BorderColor="{DynamicResource AuthBorderColor}"
+                CornerRadius="{DynamicResource AuthButtonCornerRadius}"
+                MinimumHeightRequest="36" HeightRequest="36" FontSize="15"
+                WidthRequest="40" MinimumWidthRequest="40" Padding="0"
+                Command="{Binding LastPageCommand}"
+                SemanticProperties.Description="Last page"
+                ToolTipProperties.Text="Last page" />
+    </Grid>
+</ContentView>
